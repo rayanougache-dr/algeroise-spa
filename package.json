@@ -1,0 +1,39 @@
+{
+  "name": "algeroise-spa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site vitrine moderne et responsive pour L’Algéroise SPA.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rayanougache-dr/algeroise-spa.git"
+  },
+  "keywords": [
+    "spa",
+    "wellness",
+    "algeria",
+    "portfolio"
+  ],
+  "author": "Rayan Ougache",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/rayanougache-dr/algeroise-spa/issues"
+  },
+  "homepage": "https://github.com/rayanougache-dr/algeroise-spa#readme",
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
