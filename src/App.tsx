@@ -1,4 +1,6 @@
 import { useState } from "react"
+
+const WHATSAPP_URL = 'https://wa.me/213556201984'
 const treatments = [
   {
     id: 'massages',
@@ -25,8 +27,86 @@ const treatments = [
   },
 ]
 
+const activities = [
+  {
+    id: 'hammam',
+    eyebrow: 'ACCÈS HAMMAM & BAINS',
+    title: 'Hammam\nTraditionnel',
+    description:
+      'Retrouvez les bienfaits d’un hammam traditionnel dans une atmosphère propice à la détente et au lâcher-prise.',
+    image: '/images/hammam.jpg',
+    imageAlt: 'Hammam traditionnel de L’Algéroise SPA',
+    variant: 'carte--hammam',
+  },
+  {
+    id: 'sauna',
+    eyebrow: 'ACCÈS HAMMAM & BAINS',
+    title: 'Sauna',
+    description:
+      'Une parenthèse de chaleur et de relaxation pour vous offrir un véritable moment de déconnexion.',
+    image: '/images/sauna.jpg',
+    imageAlt: 'Séance de sauna à L’Algéroise SPA',
+    variant: 'carte--sauna',
+  },
+  {
+    id: 'piscine',
+    eyebrow: 'ACCÈS HAMMAM & BAINS',
+    title: 'Piscine &\nJacuzzi',
+    description:
+      'Profitez d’un moment de détente dans nos espaces aquatiques et laissez le quotidien derrière vous.',
+    image: '/images/piscine.jpg',
+    imageAlt: 'Piscine et jacuzzi de L’Algéroise SPA',
+    variant: 'carte--piscine',
+  },
+]
+
+const faqs = [
+  {
+    id: 'tenue',
+    question: 'Que faut-il apporter pour sa séance ?',
+    answer:
+      'Pour votre confort, nous vous recommandons d’apporter un maillot de bain. L’établissement étant mixte, le port du maillot de bain est obligatoire.',
+  },
+  {
+    id: 'linge',
+    question: 'Fournissez-vous le linge et les claquettes ?',
+    answer:
+      'Oui. À votre arrivée, nous vous fournissons un peignoir, une grande serviette et une paire de claquettes antidérapantes. Un casier privatif sécurisé est également à votre disposition.',
+  },
+  {
+    id: 'arrivee',
+    question: 'Combien de temps à l’avance faut-il arriver ?',
+    answer:
+      'Nous vous conseillons d’arriver 15 minutes avant le début de votre soin, afin de vous installer tranquillement et de commencer à vous détendre.',
+  },
+  {
+    id: 'contre-indications',
+    question: 'Y a-t-il des contre-indications pour le hammam ?',
+    answer:
+      'Le hammam est déconseillé aux femmes enceintes et aux personnes souffrant de problèmes cardiaques, de troubles circulatoires graves ou de maladies respiratoires aiguës. En cas de doute, consultez un médecin.',
+  },
+]
+
+const reviews = [
+  {
+    name: 'Nadia B.',
+    text: 'Un véritable moment de détente. Les espaces sont soignés et l’équipe est très attentionnée.',
+  },
+  {
+    name: 'Sarah M.',
+    text: 'Le hammam et le massage étaient parfaits. Je recommande pour s’accorder une vraie pause.',
+  },
+  {
+    name: 'Amine K.',
+    text: 'Un lieu calme, propre et agréable. Une belle expérience de bien-être à Alger.',
+  },
+]
+
+
 export default function App() {
+  const [isGalleryExpanded, setIsGalleryExpanded] = useState(false)
   const [openTreatment, setOpenTreatment] = useState<string | null>(null)
+  const [openFaq, setOpenFaq] = useState<string | null>(faqs[0].id)
   return (
     <main>
       <section className="hero" id="top" aria-labelledby="hero-title">
@@ -58,7 +138,7 @@ export default function App() {
           </p>
 
           <div className="hero__actions">
-            <a className="button button--primary" href="#contact">
+            <a className="button button--primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
               Réserver
             </a>
 
@@ -129,7 +209,7 @@ export default function App() {
                   {isOpen && (
                     <div className="treatment__content">
                       <p>{treatment.description}</p>
-                      <a className="button button--primary" href="#contact">
+                      <a className="button button--primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                         Réserver
                       </a>
                     </div>
@@ -140,6 +220,289 @@ export default function App() {
           </div>
   </div>
 </section>
+
+      <section className="activity" aria-labelledby="activity-title">
+        <div className="activity__heading">
+          <p className="activity__eyebrow">L’EXPÉRIENCE</p>
+          <h2 id="activity-title">Nos Activités</h2>
+        </div>
+
+        <div className="activity__content">
+          {activities.map((activity) => (
+            <article
+              className={`carte ${activity.variant}`}
+              key={activity.id}
+            >
+              <div className="carte__media">
+                {activity.image && (
+                  <img
+                    src={activity.image}
+                    alt={activity.imageAlt}
+                    loading="lazy"
+                  />
+                )}
+              </div>
+
+              <div className="carte__body">
+                <div className="carte__top">
+                  <span className="activity__eyebrow">
+                    {activity.eyebrow}
+                  </span>
+                  <button
+                    className="activity__button"
+                    type="button"
+                    aria-label={`En savoir plus sur ${activity.title.replace('\n', ' ')}`}
+                  >
+                    +
+                  </button>
+                </div>
+
+                <h3 className="carte__title">{activity.title}</h3>
+
+                <p className="carte__description">{activity.description}</p>
+
+                <div className="carte__actions">
+                  <a className="button button--outline" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                    Réserver
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+            <section className="gallery" aria-labelledby="gallery-title">
+        <div className="gallery__container">
+          <div className="gallery__header">
+            <div>
+              <h2 className="gallery__title" id="gallery-title">
+                Découvrez notre univers
+              </h2>
+              <p className="gallery__description">
+                Un espace pensé pour vous offrir une véritable pause loin du
+                quotidien.
+              </p>
+            </div>
+
+            {!isGalleryExpanded && (
+              <button
+                className="button button--outline-dark"
+                type="button"
+                onClick={() => setIsGalleryExpanded(true)}
+              >
+                + DE PHOTOS
+              </button>
+            )}
+          </div>
+
+          <div className="gallery__grid">
+            <div className="gallery__item gallery__item--tall">
+              <img
+                src="/images/hammam.jpg"
+                alt="Hammam traditionnel de L’Algéroise SPA"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="gallery__stack">
+              <div className="gallery__item">
+                <img
+                  src="/images/sauna.jpg"
+                  alt="Sauna de L’Algéroise SPA"
+                  loading="lazy"
+                />
+              </div>
+              <div className="gallery__item">
+                <img
+                  src="/images/piscine.jpg"
+                  alt="Piscine et jacuzzi de L’Algéroise SPA"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+
+          {isGalleryExpanded && (
+            <div className="gallery__more">
+              <div className="gallery__item">
+                <img
+                  src="/images/hammam.jpg"
+                  alt="Détente au hammam"
+                  loading="lazy"
+                />
+              </div>
+              <div className="gallery__item">
+                <img
+                  src="/images/sauna.jpg"
+                  alt="Espace sauna"
+                  loading="lazy"
+                />
+              </div>
+              <div className="gallery__item">
+                <img
+                  src="/images/piscine.jpg"
+                  alt="Bassin détente"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="reviews" aria-labelledby="reviews-title">
+        <div className="reviews__container">
+          <h2 id="reviews-title">Ils ont adoré, ils témoignent…</h2>
+
+          <div className="reviews__grid">
+            {reviews.map((review) => (
+              <article className="review" key={review.name}>
+                <p className="review__stars" aria-label="5 étoiles sur 5">
+                  ★★★★★
+                </p>
+                <p className="review__text">« {review.text} »</p>
+                <p className="review__author">{review.name}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="faq" aria-labelledby="faq-title">
+        <div className="faq__container">
+          <h2 id="faq-title">Questions Fréquentes</h2>
+
+          <div className="faq__list">
+            {faqs.map((faq) => {
+              const isOpen = openFaq === faq.id
+              const contentId = `faq-${faq.id}`
+
+              return (
+                <article className="faq__item" key={faq.id}>
+                  <h3>
+                    <button
+                      className="faq__trigger"
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={contentId}
+                      onClick={() => setOpenFaq(isOpen ? null : faq.id)}
+                    >
+                      <span>{faq.question}</span>
+                      <span className="faq__icon" aria-hidden="true">
+                        {isOpen ? '−' : '+'}
+                      </span>
+                    </button>
+                  </h3>
+
+                  {isOpen && (
+                    <div className="faq__answer" id={contentId}>
+                      <p>{faq.answer}</p>
+                    </div>
+                  )}
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta" aria-labelledby="cta-title">
+        <div className="cta__content">
+          <h2 id="cta-title">Votre moment commence ici.</h2>
+          <p>
+            Besoin de vous évader, de prendre soin de vous ou simplement de vous
+            accorder une pause ?
+          </p>
+          <a className="button button--primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+            RÉSERVER
+          </a>
+        </div>
+      </section>
+
+      <section className="contact" id="contact" aria-labelledby="contact-title">
+        <div className="contact__container">
+          <div className="contact__introduction">
+            <h2 id="contact-title">Nous contacter</h2>
+            <p className="contact__lead">Une question ? Besoin d’aide ?</p>
+            <p>
+              Notre équipe est à votre écoute pour préparer votre moment de
+              bien-être à L’Algéroise.
+            </p>
+            <a className="contact__phone" href="tel:+213556201984">
+              0556 20 19 84
+            </a>
+          </div>
+
+          <div className="contact__card">
+            <h3>Retrouvez L’Algéroise</h3>
+            <dl>
+              <div>
+                <dt>Adresse</dt>
+                <dd>Alger Centre, Alger</dd>
+              </div>
+              <div>
+                <dt>Horaires</dt>
+                <dd>
+                  Femmes : 08:30 – 17:00
+                  <br />
+                  Hommes &amp; couples : 17:30 – 00:00
+                  <br />
+                  Dimanche : fermé
+                </dd>
+              </div>
+            </dl>
+            <a
+              className="button button--outline-dark"
+              href="https://www.google.com/maps/search/?api=1&query=Alger%20Centre"
+              target="_blank"
+              rel="noreferrer"
+            >
+              ITINÉRAIRE
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="footer__container">
+          <div className="footer__accordions">
+            <details className="footer__accordion">
+              <summary>Villes</summary>
+              <p>Alger</p>
+            </details>
+            <details className="footer__accordion">
+              <summary>Activités</summary>
+              <p>Hammam, sauna, piscine, jacuzzi et soins.</p>
+            </details>
+            <details className="footer__accordion">
+              <summary>Offrir</summary>
+              <p>Cartes cadeaux bientôt disponibles.</p>
+            </details>
+            <details className="footer__accordion">
+              <summary>Relation clientèle</summary>
+              <p>Contactez-nous pour toute question.</p>
+            </details>
+            <details className="footer__accordion">
+              <summary>L’Algéroise SPA</summary>
+              <p>Votre espace bien-être à Alger.</p>
+            </details>
+          </div>
+
+          <div className="footer__bottom">
+            <p>© 2026 L’Algéroise SPA · Mentions légales · Confidentialité · CGV</p>
+            <div className="footer__links">
+              <a href="#contact">Contact</a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a>
+              <a href="#top" aria-label="Retour en haut de page">↑</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <a className="contact-bubble" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Nous contacter sur WhatsApp">
+        W
+      </a>
     </main>
   )
 }
