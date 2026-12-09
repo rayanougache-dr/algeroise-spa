@@ -466,35 +466,58 @@ export default function App() {
 
       <footer className="footer">
         <div className="footer__container">
-          <div className="footer__accordions">
-            <details className="footer__accordion">
-              <summary>Villes</summary>
-              <p>Alger</p>
-            </details>
-            <details className="footer__accordion">
-              <summary>Activités</summary>
-              <p>Hammam, sauna, piscine, jacuzzi et soins.</p>
-            </details>
-            <details className="footer__accordion">
-              <summary>Offrir</summary>
-              <p>Cartes cadeaux bientôt disponibles.</p>
-            </details>
-            <details className="footer__accordion">
-              <summary>Relation clientèle</summary>
-              <p>Contactez-nous pour toute question.</p>
-            </details>
-            <details className="footer__accordion">
-              <summary>L’Algéroise SPA</summary>
-              <p>Votre espace bien-être à Alger.</p>
-            </details>
+          <div className="footer__top">
+            <div className="footer__lead">
+              <h2 className="footer__headline">
+                Votre parenthèse
+                <br />
+                commence ici
+              </h2>
+              <div className="footer__actions">
+                <a
+                  className="footer__pill"
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>RÉSERVER</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a className="footer__pill" href="#contact">
+                  <span>NOUS CONTACTER</span>
+                  <span aria-hidden="true">@</span>
+                </a>
+              </div>
+            </div>
+
+            <nav className="footer__nav" aria-label="Navigation pied de page">
+              <a href="#soins">Nos Soins</a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                WhatsApp
+              </a>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Alger%20Centre"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Itinéraire
+              </a>
+              <a href="#contact">Contact</a>
+            </nav>
+          </div>
+
+          <div className="footer__wordmark-wrap" aria-hidden="true">
+            <p className="footer__wordmark">L’ALGÉROISE</p>
           </div>
 
           <div className="footer__bottom">
-            <p>© 2026 L’Algéroise SPA · Mentions légales · Confidentialité · CGV</p>
-            <div className="footer__links">
-              <a href="#contact">Contact</a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a>
-              <a href="#top" aria-label="Retour en haut de page">↑</a>
+            <p>©2026 — L’Algéroise SPA</p>
+            <p>Alger Centre · Bien-être &amp; Hammam</p>
+            <div className="footer__bottom-right">
+              <a href="#top" className="footer__top-link">
+                Haut de page ↑
+              </a>
+              <span className="footer__lang">FR</span>
             </div>
           </div>
         </div>
